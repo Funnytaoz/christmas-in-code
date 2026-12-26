@@ -62,11 +62,11 @@ function heading (t, a) {
   pen.font = 'bold ' + fs + 'px "PingFang SC","Microsoft Yahei",sans-serif';
   pen.textAlign = 'center';
   pen.textBaseline = 'middle';
-  [...'圣诞快乐'].forEach((ch, i) => pen.fillText(ch, x + (i - 1.5) * fs * 1.65, y));
+  [...'致我的老队友'].forEach((ch, i) => pen.fillText(ch, x + (i - 2.5) * fs * 1.25, y));
   for (let d of [-1, 1]) {
     const k = fs * .14;
     pen.fillStyle = '#ffce78';
-    pen.fillRect(x + d * fs * 4, y, d * fs * 2, k * .61);
+    pen.fillRect(x + d * fs * 4.25, y, d * fs * 1.7, k * .61);
     pen.fillStyle = '#ff6161';
     heart.forEach((row, j) => [...row].forEach((ch, i) => {
       if (ch !== '.') pen.fillRect(round(x + d * fs * 7.1 + (i - 3) * k), round(y + (j - 3) * k), Math.ceil(k), Math.ceil(k))
@@ -75,25 +75,47 @@ function heading (t, a) {
   pen.restore()
 }
 const script = [
-  '// 借一颗星号，写封信。',
-  'const snow = sky.pick("*")',
-  'const letter = snow.fold()',
-  'letter.to = "正在看雪的你"',
-  '// 找个靠谱的邮差……',
-  'const cat = town.find("小橘")',
-  'cat.wear("红围巾")',
-  'cat.deliver(letter)',
-  '// 听，有爪子踩雪的声音。',
-  'await letter.open()'
+  '// 老朋友，还记得吗？',
+  'const 我 = 玩家(1)',
+  'const 你 = 玩家(2)',
+  '// 网吧里，并排两台电脑。',
+  '我们.联机("红警2")',
+  '// 满屏坦克，谁也不肯认输。',
+  '我们.联机("帝国时代2")',
+  '// 从几个村民，忙到一座城。',
+  '我们.联机("星际争霸")',
+  '// 刚打完地面，又打到太空。',
+  '我们.联机("魔兽争霸")',
+  '// 说好最后一局，又开一局。',
+  '你.常教我("电脑技术")',
+  '// 我问了再多遍，你也肯教。',
+  '你.帮我杀毒(我的电脑)',
+  '// 还记得咱俩在网吧，',
+  '我们.凭技术("免费上网")',
+  '// 有时也关掉电脑，',
+  '我们.一起("爬山")',
+  '// 没有小地图，没有快捷键。',
+  '// 就这么一步一步，',
+  '我们.到达("山顶")',
+  '// 后来，你离开了家乡。',
+  '你.去远方("上学")',
+  '// 旁边那台电脑还在，',
+  '// 却没人喊我再来一局了。',
+  '存档.保留("我们的友谊")',
+  '// 今晚，我又翻出这个存档。',
+  'const 信 = 我.写给(你)',
+  '信.写("谢谢你一直耐心教我")',
+  '信.写("更谢谢你，陪我长大")',
+  '信.寄往("老朋友身边")'
 ];
 
 function scrollCode (t) {
-  const a = pulse(t, 4, 24.38, .6);
+  const a = pulse(t, 4.5, 75.6, .75);
   if (!a) return;
   const cx = words.width / 2,
-    f = min(8.65 * scale, words.width / 22.4);
+    f = min(9.9 * scale, words.width / 19.8);
   const row = f * 1.65,
-    beat = (t - 4) / 2.06,
+    beat = (t - 4.5) / 2.2,
     cy = (portrait ? 88 : 82) * scale;
   pen.save();
   pen.font = 'bold ' + f + 'px Menlo,Consolas,"Courier New",monospace';
@@ -119,7 +141,7 @@ function scrollCode (t) {
     const shown = s.slice(0, Math.ceil(s.length * clamp(age * 1.64)));
     const parts = s.startsWith('//') ? [shown] : shown.match(/"[^"]*"?|\w+|./gu) || [];
     for (let part of parts) {
-      pen.fillStyle = part.startsWith('//') ? '#8ff5d5' : part.startsWith('"') ? '#ffdb85' : /^(const|await)$/.test(part) ? '#ff92ab' : /^(fold|wear|deliver|open|pick|find)$/.test(part) ? '#8bdcff' : '#f3f5ff';
+      pen.fillStyle = part.startsWith('//') ? '#8ff5d5' : part.startsWith('"') ? '#ffdb85' : /^(const|await)$/.test(part) ? '#ff92ab' : /[一-龥]/.test(part) ? '#8bdcff' : '#f3f5ff';
       pen.fillText(part, x, y);
       x += pen.measureText(part).width
     }
@@ -132,7 +154,7 @@ function scrollCode (t) {
 }
 
 function blessing (t) {
-  const a = pulse(t, 26.2, 35.6, 1.1);
+  const a = pulse(t, 75.3, 85.4, .9);
   if (!a) return;
   let fs = min(words.width / 15.8, scale * 12.6);
   const x = words.width / 2;
@@ -140,9 +162,9 @@ function blessing (t) {
   pen.textAlign = 'center';
   pen.textBaseline = 'middle';
   pen.font = '600 ' + fs + 'px "Songti SC","STSong","Noto Serif CJK SC",serif';
-  ['愿你走过再大的雪，', '推开门，总有人喊你吃饭。'].forEach((s, j) => {
+  ['老朋友，圣诞快乐！', '下次见面，再来一局吧。'].forEach((s, j) => {
     [...s].forEach((ch, i) => {
-      let k = ease(t, 26.3 + j * 2.38 + i * .135, 27.04 + j * 2.38 + i * .135);
+      let k = ease(t, 75.6 + j * 2.38 + i * .135, 76.34 + j * 2.38 + i * .135);
       pen.globalAlpha = k * a;
       pen.fillStyle = j ? '#ffebac' : '#fff9e6';
       pen.shadowBlur = 12;
@@ -177,111 +199,6 @@ function envelope (x, y, s, open = false) {
     p: '#ffada3'
   }, -3, -2);
   g.restore()
-}
-const fur = {
-  d: '#53233b',
-  o: '#ed7728',
-  a: '#ffb13c',
-  l: '#ffda7b',
-  w: '#fff4d5',
-  b: '#312139',
-  p: '#ff815f',
-  r: '#ed233e',
-  h: '#ff6861',
-  v: '#9a1538'
-};
-const face = [
-  '..dd..........dd..',
-  '.daod........doad.',
-  '.daloddddddddolad.',
-  '.dalpaoaooaoaplad.',
-  '.daaaaoaooaoaaaad.',
-  '.daaaaaaaaaaaaaad.',
-  'daaaaaaallaaaaaaad',
-  'daabbaalwwlaabbaad',
-  'daabbaawppwaabbaad',
-  'dappwwwbwwbwwwppad',
-  '.dowwwwwbbwwwwwod.',
-  '..doowwwwwwwwood..',
-  '...drrrrrrrrrrd...',
-  '...drhhrrrrrvvd...'
-];
-
-function courier (t) {
-  const start = portrait ? -W * .32 : -min(W * .4, 224),
-    home = min(85, W * .255);
-  const travel = ease(t, 13, 22);
-  let x = round(C + home + (start - home) * travel * (1 - ease(t, 31, 35.6)));
-  for (let j = 0; j < 20; j++) {
-    const u = j / 20;
-    if (u > travel || t > 31.8 + u * 3.1) continue;
-    const px = C + home + (start - home) * u,
-      py = 329 - 4 * sin(u * PI) + j % 2 * 3;
-    g.globalAlpha = pulse(t, 13, 35, .6) * .68;
-    box(px, py, 3, 2, '#638ad0');
-    box(px, py + 2, 3, 1, ice)
-  }
-  g.globalAlpha = 1;
-  let step = floor(t * 7.7),
-    moving = (t > 13.3 && t < 21.8) || (t > 31.3 && t < 35.5);
-  let y = round(330 - 4 * sin(travel * PI) + (moving ? step % 2 * 2 : 0)),
-    s = 1;
-  g.save();
-  g.translate(x, y);
-  g.scale(s, s * .25);
-  disk(0, 0, 14, '#5674b7');
-  g.restore();
-  g.save();
-  g.translate(x, y);
-  g.scale(s, s);
-  // A striped tail, little boots, then the wind-blown scarf.
-  for (let k = 0; k < 16; k++) {
-    const u = -4 - k * .86 + 2 * cos(k * .38 + t * 3),
-      v = -5 - k * .61 + sin(k * .33 + t * 3) * 1.5;
-    disk(u, v, 2.4, k > 12 ? fur.w : k % 6 < 3 ? fur.a : fur.o)
-  }
-  disk(0, -8, 8, fur.d);
-  disk(0, -8, 7, fur.a);
-  disk(1, -8, 5, fur.w);
-  for (let d of [-1, 1]) {
-    const lift = moving ? (step + (d === 1 ? 1 : 0)) % 2 * 3 : 0;
-    box(4 * d - 2, -6 - lift, 5, 7, fur.d);
-    box(4 * d - 2, -6 - lift, 4, 5, fur.o);
-    box(4 * d - 2, -3 - lift, 4, 3, fur.w)
-  }
-  for (let i = 0; i < 15; i++) box(-5 - i, -15 + sin(t * 6 + i * .39) * 1.5 + i * .23, 1, 4, i === 12 ? sun : red);
-  const blink = t % 4.6 < .19 || t > 26 && t < 29;
-  sprite(face.map((r, j) => blink && j === 7 ? r.replaceAll('b', 'a') : r), fur, -9, -26 + round(sin(t * 3) * .65));
-  g.restore();
-  if (t > 9 && t < 26) {
-    let k = ease(t, 9.3, 14),
-      m = ease(t, 22.55, 25.23);
-    let u = (C + (x - C) * k + sin(k * PI) * 24) * (1 - m) + C * m;
-    let v = (127 + (y - 8 - 127) * k) * (1 - m) + 47 * m;
-    const a = pulse(t, 9, 26, .55);
-    g.globalAlpha = a;
-    glow(u, v, 19, '#ffbe48', .42);
-    envelope(u, v, 1 + ease(t, 24.1, 24.85), t > 25.04);
-    g.globalAlpha = 1
-  }
-  if (t >= 7.2 && t < 9.5) {
-    const k = ease(t, 7.2, 9.5);
-    const u = C + min(W * .31, 61) * (1 - k),
-      v = 99 + 28 * k + 8 * sin(k * PI);
-    glow(u, v, 13, '#ffb445', .69);
-    sparkle(u, v, 4, sun);
-    line(u - 3, v - 3, u + 3, v + 3, sun);
-    line(u + 3, v - 3, u - 3, v + 3, sun)
-  }
-  if (t > 25.4 && t < 35.8) {
-    g.globalAlpha = pulse(t, 25.4, 35.8, .65);
-    sprite(heart, {
-      r: red,
-      p: '#ffcaa0'
-    }, C - 7, 35 + sin(t * 3) * 2, 2);
-    glow(C, 42, 19, '#ff4028', .36);
-    g.globalAlpha = 1
-  }
 }
 
 function fireworks (t) {
@@ -380,29 +297,30 @@ function sleigh (t) {
   ], pal, x + 48, y - 9)
 }
 
+const duration = 88;
+
 function draw (t) {
   pen.clearRect(0, 0, words.width, words.height);
-  g.drawImage(back, 0, 0);
-  twinkle(t);
-  fireworks(t);
-  g.drawImage(resize.land, 0, 0);
-  smoke(t);
-  sleigh(t);
-  snowfall(t, false);
-  lightTree(t);
-  g.drawImage(front, 0, 0);
-  courier(t);
-  snowfall(t, true);
-  heading(t, 1 - pulse(t, 3.4, 36.4, .85));
+  let scene = t < 6.65 ? christmas : t < 42.1 ? cafe : t < 52.6 ? hike : t < 59.8 ? station : t < 65 ? cafe : christmas;
+  scene(t);
+  heading(t, 1 - pulse(t, 3.8, 86.05, .8));
   scrollCode(t);
   blessing(t);
-  document.querySelector('#bar').style.transform = 'scaleX(' + t / 40 + ')'
+  for (const cut of [6.65, 42.1, 52.6, 59.8, 65]) {
+    const shutter = round(H / 2 * ease(abs(t - cut), .46, .015));
+    if (shutter) {
+      box(0, 0, W, shutter, ink);
+      box(0, H - shutter, W, shutter, ink);
+      if (shutter > 165) box(C - 70, 180, 140, 1, ice)
+    }
+  }
+  document.querySelector('#bar').style.transform = 'scaleX(' + t / duration + ')'
 }
 const score = document.querySelector('#score'),
   sound = document.querySelector('#sound'),
   pause = document.querySelector('#pause');
 let paused = false,
-  music = false,
+  music = true,
   time = 0,
   last = performance.now(),
   painted = -1;
@@ -413,25 +331,43 @@ function statusLabel (el, state, txt) {
   el.title = txt
 }
 
+const tip = document.querySelector('#listen');
+let blocked = false,
+  attempt = 0;
+
 function sync () {
+  const id = ++attempt;
   statusLabel(pause, paused, paused ? '继续播放' : '暂停');
   statusLabel(sound, music, music ? '关闭音乐' : '开启音乐');
+  tip.hidden = true;
   if (!music || paused || document.hidden) {
     score.pause();
     return
   }
+  score.muted = false;
   score.currentTime = time;
-  score.play().catch(e => {
-    if (e.name !== 'AbortError') {
-      music = false;
-      statusLabel(sound, false, '重试音乐')
-    }
+  score.play().then(() => {
+    if (id !== attempt) return;
+    blocked = false;
+    tip.hidden = true
+  }).catch(e => {
+    if (id !== attempt || e.name === 'AbortError') return;
+    blocked = true;
+    statusLabel(sound, false, '播放音乐');
+    tip.hidden = false
   })
 }
 sound.onclick = () => {
-  music = !music;
+  music = blocked || !music;
+  blocked = false;
   sync()
 };
+document.addEventListener('click', e => {
+  if (blocked && !e.target.closest('nav')) {
+    music = true;
+    sync()
+  }
+});
 pause.onclick = () => {
   paused = !paused;
   last = performance.now();
@@ -448,7 +384,7 @@ window.addEventListener('resize', () => {
 
 function tick (now) {
   if (!paused && !document.hidden) {
-    time = (time + max(0, now - last) / 1000) % 40;
+    time = (time + max(0, now - last) / 1000) % duration;
     if (now - painted >= 1000 / 30 - 1) {
       draw(time);
       painted = now
@@ -459,4 +395,5 @@ function tick (now) {
 }
 resize();
 draw(0);
+sync();
 requestAnimationFrame(tick)
