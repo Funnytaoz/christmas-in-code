@@ -182,6 +182,7 @@ function goldFrame (t) {
       pen.restore()
     }
   const a = pulse(t, 84.9, 95.9, 1.2);
+  if (a <= 0) { pen.restore(); return }
   const y = h * .135,
     size = min(w * .08, 43 * Y);
   pen.globalAlpha = k * a;
