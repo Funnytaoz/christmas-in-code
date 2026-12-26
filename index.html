@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070e2a">
+<title>雪夜邮差 · Merry Christmas</title>
+<meta property="og:image" content="https://funnytaoz.github.io/christmas-in-code/cover.png">
+<meta property="og:title" content="雪夜邮差 · 一封写给你的圣诞信">
+<meta name="description" content="一封用雪花写成的圣诞信，收件人是正在看雪的你。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E💌%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#070e2a;color:#fff4ce;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#world{image-rendering:pixelated}
+nav{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:3px}
+button{color:inherit;cursor:pointer;background:#0a123d59;border:1px solid #e6ecff38;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;opacity:.82;transition:.2s}
+button:hover,button:focus-visible{background:#374172;opacity:1}
+svg{width:18px;height:18px;fill:currentColor}
+button[aria-pressed=false] .on,button[aria-pressed=true] .off{display:none}
+#bar{position:fixed;bottom:0;height:3px;width:100%;transform-origin:left;background:#ffd97b;box-shadow:0 0 8px #fc9544}
+@media(max-height:500px){nav{top:6px;right:6px}button{height:34px;width:34px}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="words" role="img" aria-label="雪夜邮差。一只系着红围巾的橘猫，在圣诞树下给正在看雪的你送来一封信。愿你走过再大的雪，推开门，总有人喊你吃饭。圣诞快乐！"></canvas>
+<nav aria-label="播放控制">
+<button id="sound" aria-label="开启音乐" aria-pressed="false" title="开启音乐"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6M19 5q7 7 0 14"/></g></svg></button>
+<button id="pause" aria-label="暂停" aria-pressed="false" title="暂停"><svg viewBox="0 0 24 24"><path class="off" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="on" d="M6 4v16l14-8z"/></svg></button>
+</nav>
+<div id="bar"></div>
+<audio id="score" preload="none" loop src="winter.mp3"></audio>
+<script src="village.js"></script>
+<script src="letter.js"></script>
+</body></html>
