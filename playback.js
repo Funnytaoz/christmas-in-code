@@ -67,7 +67,13 @@ window.addEventListener('resize', () => {
 
 function tick (now) {
   if (!paused && !document.hidden) {
-    time = (time + max(0, now - last) / 1000) % duration;
+    const dt = max(0, now - last) / 1000;
+    time = (time + dt) % duration;
+    // Ease into the audio clock as playback starts, including across the loop boundary.
+    if (music && !blocked && !score.paused && !score.seeking && score.readyState >= 3) {
+      const delta = (score.currentTime - time + 1.5 * duration) % duration - .5 * duration;
+      time = (duration + time + max(-dt * .12, min(dt * .12, delta * .1))) % duration;
+    }
     if (now - painted >= 1000 / 30 - 1) {
       draw(time);
       painted = now
