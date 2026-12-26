@@ -205,52 +205,6 @@ function station (t) {
   }
 }
 
-function gift (t) {
-  const d = min(W * .295, 156),
-    send = e(t, 69.1, 73.75),
-    open = e(t, 75, 76),
-    receive = e(t, 71, 74.9);
-  glade(t);
-  fir(0, 488, 357, t);
-  shade();
-  for (let id of [0, 1]) {
-    const s = id ? -1 : 1,
-      carry = id ? receive : 1 - e(t, 69.13, 70.3);
-    const x = -s * (d + (id ? 1 - receive : receive) * (W * .5 + 140));
-    if (abs(x) > W * .5 + 128) continue;
-    actor(id, x, 567, .94, t, {
-      arm: [74, 20 - 78 * (id ? open : send)],
-      far: [68, 24],
-      face: open ? 'joy' : '',
-      lean: .15 * carry,
-      run: id ? sin(receive * PI) : 0
-    })
-  }
-  const x = mix(-d + 74, d - 74, send) + sin(send * T) * min(93, W * .24),
-    y = 482 - 275 * sin(send * PI);
-  for (let j = 1; j <= 16; j++) {
-    let a = send - j * .018;
-    if (a < 0 || send > .99) continue;
-    star(mix(-d + 74, d - 74, a) + sin(a * T) * min(93, W * .24), 482 - 275 * sin(a * PI), 9 - j * .42, gold, 4)
-  }
-  local(x, y, 1.17, sin(send * T) * .28);
-  present(0, 0, 1);
-  if (open) {
-    box(red, -34, -49, 68, 17);
-    box(gold, -6, -49, 12, 17);
-    local(-67 * open, -53 - open * 61, 1, -open * .78);
-    box(gold, -39, -9, 78, 18);
-    end();
-    local(0, -54 - open * 86, .42 + open * .83);
-    oval(red, -15, -8, 20);
-    oval(red, 15, -8, 20);
-    poly(red, -35, -5, 35, -5, 0, 37);
-    end()
-  }
-  end();
-  burst(x, 356, (t - 75.38) / 1.4, 123, gold)
-}
-
 function draw (t) {
   now = t;
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -272,7 +226,7 @@ function draw (t) {
   else if (t < 47) help(t);
   else if (t < 57.5) mountain(t);
   else if (t < 67.5) station(t);
-  else if (t < 78) gift(t);
+  else if (t < 78) dispatch(t);
   else card(t);
   snowfall(t);
   if (t < 78) garland(t);

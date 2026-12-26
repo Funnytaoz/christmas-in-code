@@ -5,8 +5,8 @@ const candles = [];
 function card (t) {
   candles.length = 0;
   const elapsed = t - 78.25;
-  const size = min((H - 165) / 461, W / 359, 1.31);
-  const y0 = H * .54 + L + 26;
+  const size = min((H - 202) / 474, W / 359, 1.31);
+  const y0 = H * .496 + L + 18;
   const bottom = y0 + 202 * size;
   const top = y0 - 159 * size;
   const beat = elapsed * 4;
@@ -90,11 +90,10 @@ function card (t) {
     star(0, -362, 15, snow, 4);
     candles.push([0, bottom - 362 * size, k * (.8 + .16 * cos(beat * PI / 4)), 50 * size]);
   }
-  present(-94, 20, 1.2, '#b22328');
-  present(-32, 21, .78, '#22bc94');
-  present(44, 23, 1.16, red);
-  present(112, 12, .84, '#af2045');
+  present(-97, -5, .76, '#b22328');
+  present(118, -4, .66, '#af2045');
   end();
+  arrival(t, bottom, size);
   for (let side of [-1, 1]) {
     for (let i = 0; i < 9; i++) {
       let r = random(23 + i),
@@ -182,7 +181,7 @@ function goldFrame (t) {
       }
       pen.restore()
     }
-  const a = pulse(t, 82, 95.9, 1.2);
+  const a = pulse(t, 84.9, 95.9, 1.2);
   const y = h * .135,
     size = min(w * .08, 43 * Y);
   pen.globalAlpha = k * a;

@@ -1,8 +1,8 @@
 # 老朋友，圣诞快乐！
 
-[![圣诞树与飘雪贺卡](cover.png)](https://funnytaoz.github.io/christmas-in-code/?v=4)
+[![圣诞老人驾雪橇送来一份老朋友的礼物](cover.png)](https://funnytaoz.github.io/christmas-in-code/?v=5)
 
-[▶ 观看 96 秒字符动画](https://funnytaoz.github.io/christmas-in-code/?v=4)
+[▶ 观看 96 秒字符动画](https://funnytaoz.github.io/christmas-in-code/?v=5)
 
 画面由滚动的字母、数字和符号实时组成。配乐默认开启，若浏览器限制有声播放，轻触画面即可。
 
