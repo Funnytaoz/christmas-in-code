@@ -11,7 +11,7 @@ const {
   floor,
   sqrt,
   hypot
-} = Math, T = PI * 2, duration = 90;
+} = Math, T = PI * 2, duration = 96;
 const clamp = x => max(0, min(1, x)),
   mix = (a, b, f) => a + (b - a) * f;
 

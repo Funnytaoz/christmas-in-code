@@ -141,30 +141,3 @@ function throwScene (t) {
     if (!id && hit) burst(x + 26, 396, (t - 5.7) / .8, 96, snow, 24)
   }
 }
-
-function dance (t) {
-  glade(t);
-  fir(0, 488, 312, t);
-  for (let d of [-1, 1]) present(d * 109, 500, .86, d > 0 ? red : aqua);
-  for (let i = 0; i < 6; i++) burst((i % 2 ? 1 : -1) * min(254, W * .36), 180 + 40 * sin(i * 3), ((t - 78 + i * 1.1) % 6) / 1.66, 119, [gold, jade, pink][i % 3]);
-  shade();
-  const w = sin((t - 79) * 5.75),
-    h = abs(w),
-    f = e(t, 78, 79.8);
-  for (let id of [0, 1]) {
-    const d = id ? -1 : 1;
-    let meet = pulse(t, 80.1, 81.7, .6) + pulse(t, 85.57, 87.32, .6);
-    let x = -d * mix(min(W * .23, 161) + (1 - f) * 200, 74, meet) + w * (1 - meet) * 13;
-    actor(id, x, 574 - h * 34, .94, t, {
-      run: .61,
-      phase: t * 5.75,
-      duck: 14 * (1 - h),
-      lean: w * d * .22 * (1 - meet),
-      tilt: -w * d * .35,
-      arm: [mix(52, 79, meet), mix(w * 65, -38, meet)],
-      far: [-62, -w * 62],
-      face: 'joy'
-    });
-    if (meet > .93) star(0, 389, 27, gold)
-  }
-}

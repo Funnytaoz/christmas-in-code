@@ -1,9 +1,9 @@
 # 老朋友，圣诞快乐！
 
-[![圣诞树下的两个老对手](cover.png)](https://funnytaoz.github.io/christmas-in-code/?v=3)
+[![圣诞树与飘雪贺卡](cover.png)](https://funnytaoz.github.io/christmas-in-code/?v=4)
 
-[▶ 观看 90 秒字符动画](https://funnytaoz.github.io/christmas-in-code/?v=3)
+[▶ 观看 96 秒字符动画](https://funnytaoz.github.io/christmas-in-code/?v=4)
 
 画面由滚动的字母、数字和符号实时组成。配乐默认开启，若浏览器限制有声播放，轻触画面即可。
 
-角色、场景和对战图案均由 Canvas 绘制。原创配乐使用 OpenAI Sound 制作。
+角色、场景和对战图案均由 Canvas 绘制。前段配乐使用 OpenAI Sound 制作。片尾《铃儿响叮当》的八音盒旋律依据 [《Songs of Service》1918 年版第 139 首](https://hymnary.org/hymn/SoS1918/139) 的副歌重新演奏。

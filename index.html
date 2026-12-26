@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020911">
 <title>老朋友，圣诞快乐！</title>
-<meta property="og:image" content="https://funnytaoz.github.io/christmas-in-code/cover.png?v=3">
+<meta property="og:image" content="https://funnytaoz.github.io/christmas-in-code/cover.png?v=4">
 <meta property="og:title" content="致我的老对手 · 老朋友，圣诞快乐！">
 <meta name="description" content="用滚动的字符重放一场跨越时光的圣诞对战。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E💌%3C/text%3E%3C/svg%3E">
@@ -23,21 +23,24 @@ button[aria-pressed=false] .on,button[aria-pressed=true] .off{display:none}
 @media(max-height:500px){nav{top:6px;right:6px}button{height:34px;width:34px}}
 #listen{position:fixed;top:max(20px,calc(env(safe-area-inset-top) + 10px));left:50%;transform:translateX(-50%);white-space:nowrap;font:600 13px system-ui;color:#ffdb8d;cursor:pointer;text-shadow:0 1px 5px #080f24}
 @media(max-height:500px){#listen{top:8px;font-size:11px}}
+nav{transition:opacity .5s}
+.ending nav:not(:hover):not(:focus-within){opacity:.26}
 </style>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
-<canvas id="words" role="img" aria-label="两位老朋友打雪仗、在网吧对战，互相帮助，爬山，挥手告别。一份圣诞礼物把两个人重新带回树下。老朋友，圣诞快乐！"></canvas>
+<canvas id="words" role="img" aria-label="两位老朋友打雪仗、在网吧对战，互相帮助，爬山，挥手告别。礼物打开，金星在圣诞树顶亮起。老朋友，圣诞快乐！"></canvas>
 <nav aria-label="播放控制">
 <button id="sound" aria-label="开启音乐" aria-pressed="false" title="开启音乐"><svg viewBox="0 0 24 24"><path d="M2 9h5l6-5v16l-6-5H2z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6M19 5q7 7 0 14"/></g></svg></button>
 <button id="pause" aria-label="暂停" aria-pressed="false" title="暂停"><svg viewBox="0 0 24 24"><path class="off" d="M6 4h4v16H6zm8 0h4v16h-4z"/><path class="on" d="M6 4v16l14-8z"/></svg></button>
 </nav>
 <span id="listen" hidden>♫ 轻触开启配乐</span>
 <div id="bar"></div>
-<audio id="score" preload="auto" autoplay loop src="sleigh.mp3"></audio>
-<script src="ascii.js"></script>
-<script src="actors.js"></script>
+<audio id="score" preload="auto" autoplay loop src="christmas.mp3"></audio>
+<script src="ascii.js?v=4"></script>
+<script src="actors.js?v=4"></script>
 <script src="duels.js"></script>
-<script src="film.js"></script>
+<script src="card.js"></script>
+<script src="film.js?v=4"></script>
 <script src="playback.js"></script>
 </body></html>

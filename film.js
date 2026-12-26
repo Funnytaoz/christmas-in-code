@@ -273,26 +273,15 @@ function draw (t) {
   else if (t < 57.5) mountain(t);
   else if (t < 67.5) station(t);
   else if (t < 78) gift(t);
-  else dance(t);
+  else card(t);
   snowfall(t);
-  garland(t);
+  if (t < 78) garland(t);
   const cuts = [8.5, 15, 21.5, 28, 34.5, 47, 57.5, 67.5, 78];
   const cut = min(...cuts.map(x => abs(t - x)));
   nextShot = cuts.some(x => t < x && x - t < .44);
   terminal(t, cut);
   pen.clearRect(0, 0, words.width, words.height);
-  let k = pulse(t, 80.8, 89.87, .88);
-  if (k > 0) {
-    pen.save();
-    pen.globalAlpha = k;
-    pen.textAlign = 'center';
-    pen.textBaseline = 'middle';
-    pen.fillStyle = cream;
-    pen.shadowBlur = 14;
-    pen.shadowColor = '#f84f23';
-    pen.font = 'bold ' + min(35 * Y, words.width / 11) + 'px "PingFang SC","Microsoft YaHei",sans-serif';
-    pen.fillText('老朋友，圣诞快乐！', words.width / 2, (103 - L * .64 + (1 - k) * 22) * Y);
-    pen.restore()
-  }
+  if (t >= 78) goldFrame(t);
+  document.body.classList.toggle('ending', t >= 78);
   document.querySelector('#bar').style.transform = 'scaleX(' + t / duration + ')'
 }
