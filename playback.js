@@ -29,6 +29,8 @@ function sync () {
   score.currentTime = time;
   score.play().then(() => {
     if (id !== attempt) return;
+    // Align the music after the first network buffer or a gesture to enable sound.
+    if (Math.abs(score.currentTime - time) > .18) score.currentTime = time;
     blocked = false;
     tip.hidden = true
   }).catch(e => {
