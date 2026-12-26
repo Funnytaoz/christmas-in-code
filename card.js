@@ -1,5 +1,5 @@
 'use strict';
-// An evergreen, with eight strings of lights timed to the 1918 refrain.
+// An evergreen, with eight strings of lights lighting up as the sleigh arrives.
 const candles = [];
 
 function card (t) {
